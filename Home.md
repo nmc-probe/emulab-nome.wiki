@@ -68,6 +68,14 @@ This is a symlink to currentusage.php3. If you set up a cronjob as follows:
 
 Then the current usage that is displayed on each page will be updated every 10 minutes, as opposed to every time a page is accessed.
 
+## nome.conf
+
+This is the defs file for building Emulab on Nome
+
+## local/
+
+This is a directory with some reporting scripts written by Chuck Cranor at CMU.
+
 # Reporting
 
 ```local/*``` contains a set of scripts for testbed reporting.
@@ -87,6 +95,3 @@ To get a CSV, pipe that output thru
 sed -e "s/\./\ /" /tmp/user-pnode-usage | awk '{print $1 "," $2 "," $3}' > user-pnode-usage.csv
 ```
 
-## nome.conf
-
-This is the defs file for building Emulab on Nome
