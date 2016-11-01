@@ -1,3 +1,21 @@
+# Tracking Upstream Emulab Stable
+
+```
+git clone git@github.com:nmc-probe/emulab-nome.git
+```
+
+Then merge in changes from the upstream stable git repo:
+
+```
+cd emulab-nome
+git remote add upstream https://gitlab.flux.utah.edu/emulab/emulab-stable.git
+git checkout master
+git fetch upstream
+git merge upstream/master
+```
+
+The changes that need to be merged should be confined to the www/ subdirectory.
+
 # Differences from Emulab Stable
 
 ## cluster_status.php
@@ -69,3 +87,6 @@ To get a CSV, pipe that output thru
 sed -e "s/\./\ /" /tmp/user-pnode-usage | awk '{print $1 "," $2 "," $3}' > user-pnode-usage.csv
 ```
 
+## nome.conf
+
+This is the defs file for building Emulab on Nome
