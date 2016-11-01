@@ -49,3 +49,23 @@ This is a symlink to currentusage.php3. If you set up a cronjob as follows:
 ```
 
 Then the current usage that is displayed on each page will be updated every 10 minutes, as opposed to every time a page is accessed.
+
+# Reporting
+
+```local/*``` contains a set of scripts for testbed reporting.
+
+Copy those into ```/usr/testbed/local```
+
+Example usage:
+
+```
+cd /usr/testbed/local
+./testbed-report -e - -f useuser 2015-07-01 2016-07-01 
+```
+
+To get a CSV, pipe that output thru
+
+```
+sed -e "s/\./\ /" /tmp/user-pnode-usage | awk '{print $1 "," $2 "," $3}' > user-pnode-usage.csv
+```
+
